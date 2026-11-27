@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import cabecalho, campo %}
+{% block titulo %}Cadastrar álbum{% endblock %}
+
+{% block conteudo %}
+{{ cabecalho('Cadastrar álbum', 'Adicione um novo álbum para que ele possa ser avaliado.') }}
+
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <form method="post" enctype="multipart/form-data" class="card card-body p-4" novalidate>
+        {{ form.hidden_tag() }}
+        {{ campo(form.titulo) }}
+        {{ campo(form.artista, ajuda='Se o artista ainda não existir, ele será cadastrado automaticamente.') }}
+        {{ campo(form.ano) }}
+        {{ campo(form.resenha, ajuda='Máximo de 300 caracteres.') }}
+        {{ campo(form.capa, ajuda='JPG, PNG ou WEBP de até 2 MB.') }}
+        {{ form.enviar(class='btn btn-dark w-100 mt-2') }}
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

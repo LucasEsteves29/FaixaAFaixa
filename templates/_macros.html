@@ -1,0 +1,57 @@
+{# Trechos reaproveitados em várias páginas #}
+
+{% macro cabecalho(titulo, subtitulo) %}
+<section class="bg-body-tertiary py-5">
+  <div class="container">
+    <h1>{{ titulo }}</h1>
+    <p class="lead mb-0">{{ subtitulo }}</p>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro capa(album, classe='card-img-top') %}
+  {% if album.capa %}
+    <img src="{{ url_for('static', filename='img/' ~ album.capa) }}" class="{{ classe }}" alt="Capa do álbum {{ album.titulo }}">
+  {% else %}
+    <div class="{{ classe }} capa-vazia" role="img" aria-label="Álbum sem capa">♪</div>
+  {% endif %}
+{% endmacro %}
+
+{% macro card_album(album, nivel_titulo='h2') %}
+<div class="col-12 col-md-6 col-lg-4">
+  <div class="card h-100">
+    {{ capa(album) }}
+    <div class="card-body">
+      <{{ nivel_titulo }} class="card-title h5">
+        <a href="{{ url_for('album', album_id=album.id) }}" class="stretched-link text-reset text-decoration-none">{{ album.titulo }}</a>
+      </{{ nivel_titulo }}>
+      <p class="text-body-secondary mb-2">{{ album.artista.nome }} · {{ album.ano }}</p>
+      <p class="estrelas mb-2">{{ album.media | estrelas }} <span class="text-body-secondary">{{ album.media | nota }}</span></p>
+      <p class="card-text">{{ album.resenha }}</p>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro campo(field, ajuda=None) %}
+<div class="mb-3">
+  {{ field.label(class='form-label') }}
+  {% set classe = 'form-select' if field.type == 'SelectField' else 'form-control' %}
+  {{ field(class=classe ~ (' is-invalid' if field.errors else '')) }}
+  {% if ajuda %}<div class="form-text">{{ ajuda }}</div>{% endif %}
+  {% for erro in field.errors %}<div class="invalid-feedback">{{ erro }}</div>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro item_avaliacao(avaliacao, mostrar_album=true) %}
+<li class="list-group-item">
+  <strong>
+    {% if mostrar_album %}
+      <a href="{{ url_for('album', album_id=avaliacao.album.id) }}" class="text-reset">{{ avaliacao.album.titulo }}</a>
+    {% endif %}
+    <span class="estrelas">{{ avaliacao.nota | estrelas }}</span>
+  </strong>
+  <p class="mb-0">{{ avaliacao.comentario }}</p>
+  <small class="text-body-secondary">{{ avaliacao.nome }} · {{ avaliacao.criada_em.strftime('%d/%m/%Y %H:%M') }}</small>
+</li>
+{% endmacro %}

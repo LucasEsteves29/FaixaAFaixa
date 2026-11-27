@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import card_album, item_avaliacao %}
+{% block titulo %}Início{% endblock %}
+
+{% block conteudo %}
+<section class="hero text-white text-center py-5">
+  <div class="container py-5">
+    <h1 class="display-4 fw-bold">Nota Musical</h1>
+    <p class="lead mt-3 mb-4">Avaliações curtas e sinceras dos álbuns que valem a sua atenção.</p>
+    <a href="{{ url_for('albuns') }}" class="btn btn-light btn-lg px-4">Ver avaliações</a>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="mb-4">Destaques</h2>
+  <div class="row g-4">
+    {% for album in destaques %}
+      {{ card_album(album, 'h3') }}
+    {% else %}
+      <p class="text-body-secondary">Nenhum álbum cadastrado ainda.</p>
+    {% endfor %}
+  </div>
+
+  <div class="text-center mt-5">
+    <a href="{{ url_for('ranking') }}" class="btn btn-outline-dark">Ver ranking completo</a>
+  </div>
+</section>
+
+{% if ultimas %}
+<section class="container pb-5">
+  <h2 class="mb-4">Últimas avaliações</h2>
+  <ul class="list-group">
+    {% for avaliacao in ultimas %}
+      {{ item_avaliacao(avaliacao) }}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

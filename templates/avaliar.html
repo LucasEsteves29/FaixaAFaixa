@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import cabecalho, campo, item_avaliacao %}
+{% block titulo %}Avaliar{% endblock %}
+
+{% block conteudo %}
+{{ cabecalho('Avaliar', 'Dê sua nota para um álbum e deixe um comentário curto.') }}
+
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <form method="post" class="card card-body p-4" novalidate>
+        {{ form.hidden_tag() }}
+        {{ campo(form.nome) }}
+        {{ campo(form.album) }}
+        {{ campo(form.nota) }}
+        {{ campo(form.comentario, ajuda='Máximo de 200 caracteres.') }}
+        {{ form.enviar(class='btn btn-dark w-100 mt-2') }}
+      </form>
+
+      <h2 class="h4 mt-5 mb-3">Avaliações recentes</h2>
+      <ul class="list-group">
+        {% for avaliacao in recentes %}
+          {{ item_avaliacao(avaliacao) }}
+        {% else %}
+          <li class="list-group-item text-body-secondary">Nenhuma avaliação enviada ainda.</li>
+        {% endfor %}
+      </ul>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

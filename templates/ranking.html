@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import cabecalho %}
+{% block titulo %}Ranking{% endblock %}
+
+{% block conteudo %}
+{{ cabecalho('Ranking', 'Os álbuns avaliados, do mais bem avaliado para o menos. A nota é a média das avaliações.') }}
+
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10">
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Álbum</th>
+              <th scope="col">Artista</th>
+              <th scope="col">Ano</th>
+              <th scope="col">Avaliações</th>
+              <th scope="col">Nota</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for album in albuns %}
+              {% set cor = 'success' if (album.media or 0) >= 4.5 else ('primary' if (album.media or 0) >= 3.5 else 'secondary') %}
+              <tr>
+                <th scope="row">{{ loop.index }}º</th>
+                <td><a href="{{ url_for('album', album_id=album.id) }}" class="text-reset">{{ album.titulo }}</a></td>
+                <td>{{ album.artista.nome }}</td>
+                <td>{{ album.ano }}</td>
+                <td>{{ album.avaliacoes | length }}</td>
+                <td><span class="badge text-bg-{{ cor }}">{{ album.media | nota }}</span></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="6" class="text-body-secondary">Nenhum álbum cadastrado ainda.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import cabecalho, card_album %}
+{% block titulo %}Álbuns{% endblock %}
+
+{% block conteudo %}
+{{ cabecalho('Álbuns', 'Todos os álbuns avaliados, com nota de 1 a 5. Clique em um álbum para ver as avaliações.') }}
+
+<section class="container py-5">
+  <div class="text-end mb-4">
+    <a href="{{ url_for('novo_album') }}" class="btn btn-dark">Cadastrar álbum</a>
+  </div>
+  <div class="row g-4">
+    {% for album in albuns %}
+      {{ card_album(album) }}
+    {% else %}
+      <p class="text-body-secondary">Nenhum álbum cadastrado ainda.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

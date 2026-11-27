@@ -37,7 +37,7 @@ Aplicação web de avaliações de álbuns musicais, desenvolvida com **Flask** 
 ## Organização da aplicação
 
 ```
-trabalhodevweb/
+FaixaAFaixa/
 ├── app.py              # cria a aplicação, configura o log e o banco, define as rotas
 ├── models.py           # models do SQLAlchemy: Artista, Album e Avaliacao
 ├── forms.py            # formulários do Flask-WTF: AvaliacaoForm e AlbumForm

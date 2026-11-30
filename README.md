@@ -1,6 +1,9 @@
 # Nota Musical
 
-Aplicação web de avaliações de álbuns musicais, desenvolvida com **Flask** como trabalho acadêmico de Desenvolvimento Web. Ela é a versão dinâmica (com banco de dados) de um site estático feito antes pelo grupo, que continua na pasta `site_estatico/`.
+Aplicação web de avaliações de álbuns musicais, desenvolvida com **Flask** como trabalho acadêmico de Desenvolvimento Web. Ela é a versão dinâmica (com banco de dados) de um site estático feito antes pelo grupo no Trabalho 1, que continua na pasta `site_estatico/`.
+
+- **Aplicação online:** https://lucasesteves29.pythonanywhere.com
+- **Código:** https://github.com/LucasEsteves29/FaixaAFaixa
 
 ## Grupo
 
@@ -119,6 +122,33 @@ FaixaAFaixa/
 5. Abra **http://127.0.0.1:5000** no navegador.
 
 Na primeira execução, o banco é criado e preenchido com os 6 álbuns do site original. Para começar do zero, pare a aplicação e apague a pasta `instance/`.
+
+### Publicação no PythonAnywhere
+
+1. Em um console **Bash** do PythonAnywhere, baixe o código, crie o ambiente virtual e o `.env`:
+   ```bash
+   git clone https://github.com/LucasEsteves29/FaixaAFaixa.git
+   cd FaixaAFaixa
+   python3.13 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   cp .env.example .env
+   ```
+   Depois, edite o `.env` (aba **Files**) e troque o valor de `SECRET_KEY`.
+2. Na aba **Web**, clique em **Add a new web app** → **Manual configuration** → **Python 3.13**.
+3. Ainda na aba **Web**, preencha:
+   - **Source code:** `/home/LucasEsteves29/FaixaAFaixa`
+   - **Virtualenv:** `/home/LucasEsteves29/FaixaAFaixa/.venv`
+   - **Static files:** URL `/static/` → pasta `/home/LucasEsteves29/FaixaAFaixa/static`
+4. Abra o **WSGI configuration file**, apague todo o conteúdo e deixe apenas:
+   ```python
+   import sys
+   sys.path.insert(0, '/home/LucasEsteves29/FaixaAFaixa')
+   from app import app as application
+   ```
+5. Clique em **Reload**. O site fica em `https://lucasesteves29.pythonanywhere.com` e o log em `/home/LucasEsteves29/FaixaAFaixa/logs/app.log`.
+
+Para atualizar o site depois de um `git push`, rode `git pull` na pasta `FaixaAFaixa` pelo console e clique em **Reload** na aba Web.
 
 ## Guia do usuário
 

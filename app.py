@@ -9,9 +9,9 @@ from dados_iniciais import popular_banco
 from forms import AlbumForm, AvaliacaoForm
 from models import Album, Artista, Avaliacao, db
 
-load_dotenv()  # lê as variáveis do arquivo .env
-
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
+load_dotenv(os.path.join(BASE_DIR, '.env'))  # lê as variáveis do arquivo .env
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'chave-de-desenvolvimento')
